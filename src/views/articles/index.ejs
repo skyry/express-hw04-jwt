@@ -1,0 +1,24 @@
+<div class="article-list">
+    <% if (articles && articles.length > 0) { %>
+        <% articles.forEach(article => { %>
+            <div class="card article-card ejs-template">
+                <h3><%= article.title %></h3>
+                <div class="meta">
+                    <p>ID: <%= article.id %></p>
+                    <p>Автор: <%= article.author %></p>
+                    <p>Дата публікації: <%= article.publishedAt %></p>
+                    <p>Категорія: <%= article.category %></p>
+                </div>
+                <div class="content">
+                    <p><%= article.excerpt || article.content.substring(0, 150) + '...' %></p>
+                </div>
+                <a class="btn" href="/articles/<%= article.id %>">Читати повністю</a>
+            </div>
+        <% }); %>
+    <% } else { %>
+        <div class="card">
+            <h2>Статей не знайдено</h2>
+            <p>На даний момент у системі немає статей.</p>
+        </div>
+    <% } %>
+</div>

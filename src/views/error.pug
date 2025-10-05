@@ -1,0 +1,8 @@
+extends layout
+
+block content
+  .card
+    h2= `Помилка ${statusCode || 500}`
+    .content
+      p= message || 'Сталася невідома помилка'
+    a.btn(href='/') На головну сторінку

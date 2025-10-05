@@ -1,0 +1,32 @@
+extends ../layout
+
+block content
+  a.back-link(href='/users') ← Назад до списку користувачів
+  
+  .user-detail
+    .card.pug-template
+      h2= userDetails.name
+      .meta
+        p ID: #{userDetails.id}
+        p Email: #{userDetails.email}
+        p Роль: #{userDetails.role}
+        p Дата реєстрації: #{userDetails.registeredAt}
+      
+      .content
+        h3 Біографія
+        p= userDetails.bio || 'Біографія не вказана'
+        
+        if userDetails.skills && userDetails.skills.length > 0
+          h3 Навички
+          ul
+            each skill in userDetails.skills
+              li= skill
+        
+        if userDetails.projects && userDetails.projects.length > 0
+          h3 Проекти
+          ul
+            each project in userDetails.projects
+              li= project
+      
+      .actions
+        a.btn.btn-secondary(href='/users') Назад до списку

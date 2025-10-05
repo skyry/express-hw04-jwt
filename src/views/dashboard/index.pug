@@ -1,0 +1,31 @@
+extends ../layout
+
+block content
+  .dashboard-page.pug-template
+    .dashboard-header
+      h2 Вітаємо, #{user.name}!
+      .user-info
+        p 
+          strong Email: 
+          | #{user.email}
+        p 
+          strong Роль: 
+          span.role-badge(class=`role-${user.role}`)= user.role
+        p 
+          strong ID: 
+          | #{user.id}
+    
+    if message
+      .alert.alert-success= message
+    
+    .dashboard-content
+      .dashboard-grid
+        .dashboard-card
+          h3 Мій профіль
+          p Переглядайте та редагуйте свої особисті дані
+          a.btn.btn-primary(href='/dashboard/profile') Переглянути профіль
+    
+    .dashboard-footer
+      .logout-section
+        p Хочете вийти з системи?
+        a.btn.btn-logout(href='/auth/logout') Вийти

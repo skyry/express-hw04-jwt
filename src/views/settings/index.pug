@@ -1,0 +1,39 @@
+extends ../layout
+
+block content
+  .settings-page.pug-template
+    if message
+      .alert.alert-success= message
+    
+    h2 Налаштування користувача
+    
+    .theme-settings
+      h3 Вибір теми оформлення
+      
+      form(method='POST', action='/settings/theme')
+        .theme-options
+          each theme in themes
+            .theme-option
+              input(
+                type='radio', 
+                id=theme, 
+                name='theme', 
+                value=theme, 
+                checked=currentTheme === theme
+              )
+              label(for=theme, class=`theme-label theme-${theme}`)
+                .theme-preview(class=`preview-${theme}`)
+                .theme-name= theme.charAt(0).toUpperCase() + theme.slice(1)
+        
+        .form-actions
+          button.btn.btn-primary(type='submit') Зберегти тему
+          a.btn.btn-secondary(href='/settings/reset') Скинути налаштування
+    
+    .current-settings
+      h3 Поточні налаштування
+      p 
+        strong Поточна тема: 
+        span.current-theme(class=`theme-${currentTheme}`)= currentTheme
+      
+      .theme-info
+        p Ваші налаштування зберігаються в cookies та діють протягом 30 днів.

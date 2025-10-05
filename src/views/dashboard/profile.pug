@@ -1,0 +1,49 @@
+extends ../layout
+
+block content
+  .dashboard-page.pug-template
+    .page-header
+      h2 Мій профіль
+      a.btn.btn-secondary(href='/dashboard') ← Назад до панелі
+    
+    .profile-content
+      .profile-card
+        .profile-header
+          h3= userDetails.name
+          span.role-badge(class=`role-${userDetails.role}`)= userDetails.role
+        
+        .profile-details
+          .detail-row
+            .detail-label Email:
+            .detail-value= userDetails.email
+          
+          .detail-row
+            .detail-label ID користувача:
+            .detail-value= userDetails.id
+          
+          .detail-row
+            .detail-label Роль:
+            .detail-value= userDetails.role
+          
+          .detail-row
+            .detail-label Дата реєстрації:
+            .detail-value= new Date(userDetails.createdAt).toLocaleDateString('uk-UA')
+        
+        .profile-actions
+          button.btn.btn-primary(disabled) Редагувати профіль
+          small.text-muted (функція в розробці)
+      
+      .profile-stats
+        h4 Статистика
+        .stats-grid
+          .stat-card
+            .stat-number= userDetails.id
+            .stat-label ID
+          
+          .stat-card
+            .stat-number= userDetails.role === 'admin' ? 'Адмін' : 'Користувач'
+            .stat-label Рівень доступу
+          
+          .stat-card
+            .stat-number= Math.floor((Date.now() - new Date(userDetails.createdAt)) / (1000 * 60 * 60 * 24))
+            .stat-label Днів з реєстрації

@@ -1,0 +1,31 @@
+doctype html
+html(lang='uk')
+  head
+    meta(charset='UTF-8')
+    meta(name='viewport', content='width=device-width, initial-scale=1.0')
+    title= title
+    link(rel='icon', href='/public/favicon.ico', type='image/x-icon')
+    link(rel='shortcut icon', href='/public/favicon.ico', type='image/x-icon')
+    link(rel='stylesheet', href='/public/css/styles.css')
+  body(class=`theme-${userTheme || 'light'}`)
+    header
+      .container
+        h1= title
+    nav.nav
+      .container
+        ul
+          li: a(href='/') Головна
+          li: a(href='/users') Користувачі (PUG)
+          li: a(href='/articles') Статті (EJS)
+          li: a(href='/settings') Налаштування
+          if user
+            li: a(href='/dashboard') Dashboard
+            li: a(href='/auth/logout') Вийти (#{user.role === 'admin' ? 'Адміністратор' : 'Користувач'})
+          else
+            li: a(href='/auth/login') Увійти
+    
+    main.container
+      block content
+    
+    footer.container
+      p © 2025 Express App з PUG та EJS шаблонізаторами

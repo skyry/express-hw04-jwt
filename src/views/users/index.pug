@@ -1,0 +1,19 @@
+extends ../layout
+
+block content
+  .user-list
+    each user in users
+      .card.user-card.pug-template
+        h3= user.name
+        .meta
+          p ID: #{user.id}
+          p Email: #{user.email}
+          p Роль: #{user.role}
+        .content
+          p= user.bio || 'Біографія не вказана'
+        a.btn(href=`/users/${user.id}`) Детальніше
+  
+  if !users || users.length === 0
+    .card
+      h2 Користувачів не знайдено
+      p На даний момент у системі немає користувачів.

@@ -1,0 +1,37 @@
+<a class="back-link" href="/articles">← Назад до списку статей</a>
+
+<div class="article-detail">
+    <div class="card ejs-template">
+        <h2><%= article.title %></h2>
+        <div class="meta">
+            <p>ID: <%= article.id %></p>
+            <p>Автор: <%= article.author %></p>
+            <p>Дата публікації: <%= article.publishedAt %></p>
+            <p>Категорія: <%= article.category %></p>
+            <% if (article.tags && article.tags.length > 0) { %>
+                <p>Теги: <%= article.tags.join(', ') %></p>
+            <% } %>
+        </div>
+        
+        <div class="content">
+            <% if (article.image) { %>
+                <img src="<%= article.image %>" alt="<%= article.title %>" style="max-width: 100%; height: auto; margin-bottom: 1rem;">
+            <% } %>
+            
+            <div><%- article.content %></div>
+            
+            <% if (article.relatedArticles && article.relatedArticles.length > 0) { %>
+                <h3>Схожі статті</h3>
+                <ul>
+                    <% article.relatedArticles.forEach(relatedArticle => { %>
+                        <li><a href="/articles/<%= relatedArticle.id %>"><%= relatedArticle.title %></a></li>
+                    <% }); %>
+                </ul>
+            <% } %>
+        </div>
+        
+        <div class="actions">
+            <a class="btn btn-secondary" href="/articles">Назад до списку</a>
+        </div>
+    </div>
+</div>

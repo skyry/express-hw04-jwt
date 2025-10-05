@@ -1,0 +1,63 @@
+extends ../layout
+
+block content
+  .dashboard-page.pug-template
+    .page-header
+      h2 Управління користувачами
+      a.btn.btn-secondary(href='/dashboard') ← Назад до панелі
+    
+    .users-management
+      .users-stats
+        h4 Статистика користувачів
+        .stats-row
+          .stat-item
+            span.stat-number= users.length
+            span.stat-label Всього користувачів
+          
+          .stat-item
+            span.stat-number= users.filter(u => u.role === 'admin').length
+            span.stat-label Адміністраторів
+          
+          .stat-item
+            span.stat-number= users.filter(u => u.role === 'user').length
+            span.stat-label Користувачів
+      
+      .users-list
+        h4 Список користувачів
+        
+        if users && users.length > 0
+          .users-table
+            .table-header
+              .table-cell ID
+              .table-cell Ім'я
+              .table-cell Email
+              .table-cell Роль
+              .table-cell Дата реєстрації
+              .table-cell Дії
+            
+            each user in users
+              .table-row
+                .table-cell= user.id
+                .table-cell= user.name
+                .table-cell= user.email
+                .table-cell
+                  span.role-badge(class=`role-${user.role}`)= user.role
+                .table-cell= new Date(user.createdAt).toLocaleDateString('uk-UA')
+                .table-cell
+                  if user.id !== currentUser.id
+                    button.btn.btn-small.btn-secondary(disabled) Редагувати
+                    button.btn.btn-small.btn-danger(disabled) Видалити
+                  else
+                    span.text-muted Це ваш аккаунт
+        else
+          .empty-state
+            p Користувачів не знайдено
+      
+      .admin-actions
+        h4 Дії адміністратора
+        .action-buttons
+          button.btn.btn-primary(disabled) Додати користувача
+          button.btn.btn-secondary(disabled) Експорт даних
+          button.btn.btn-secondary(disabled) Налаштування системи
+        
+        small.text-muted (функції в розробці)

@@ -1,0 +1,50 @@
+extends ../layout
+
+block content
+  .auth-page.pug-template
+    .auth-container
+      .auth-card
+        h2 Вхід до системи
+        
+        if error
+          .alert.alert-error= error
+        
+        if message
+          .alert.alert-success= message
+        
+        form.auth-form(method='POST', action='/auth/login')
+          .form-group
+            label(for='email') Email:
+            input#email(
+              type='email', 
+              name='email', 
+              placeholder='Введіть ваш email',
+              required
+            )
+          
+          .form-group
+            label(for='password') Пароль:
+            input#password(
+              type='password', 
+              name='password', 
+              placeholder='Введіть ваш пароль',
+              required
+            )
+          
+          .form-actions
+            button.btn.btn-primary(type='submit') Увійти
+            a.btn.btn-secondary(href='/auth/register') Реєстрація
+        
+        .auth-footer
+          .demo-accounts
+            h4 Демо аккаунти:
+            p 
+              strong Адмін: 
+              | admin@gmail.com / admin123
+            p 
+              strong Користувач: 
+              | user@gmail.com / user123
+          
+          .auth-links
+            a(href='/') ← Повернутися на головну
+            a(href='/auth/register') Створити новий аккаунт

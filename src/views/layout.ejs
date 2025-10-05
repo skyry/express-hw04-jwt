@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="icon" href="/public/favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="/public/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/public/css/styles.css">
+</head>
+<body class="theme-<%= userTheme || 'light' %>">
+    <header>
+        <div class="container">
+            <h1><%= title %></h1>
+        </div>
+    </header>
+    
+    <nav class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="/">Головна</a></li>
+                <li><a href="/users">Користувачі (PUG)</a></li>
+                <li><a href="/articles">Статті (EJS)</a></li>
+                <li><a href="/settings">Налаштування</a></li>
+                <% if (typeof user !== 'undefined' && user) { %>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/auth/logout">Вийти (<%= user.role === 'admin' ? 'Адміністратор' : 'Користувач' %>)</a></li>
+                <% } else { %>
+                    <li><a href="/auth/login">Увійти</a></li>
+                <% } %>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <%- content %>
+    </main>
+    
+    <footer class="container">
+        <p>© 2025 Express App з PUG та EJS шаблонізаторами</p>
+    </footer>
+</body>
+</html>

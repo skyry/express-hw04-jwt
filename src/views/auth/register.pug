@@ -1,0 +1,60 @@
+extends ../layout
+
+block content
+  .auth-page.pug-template
+    .auth-container
+      .auth-card
+        h2 Реєстрація
+        
+        if error
+          .alert.alert-error= error
+        
+        if message
+          .alert.alert-success= message
+        
+        form.auth-form(method='POST', action='/auth/register')
+          .form-group
+            label(for='name') Ім'я:
+            input#name(
+              type='text', 
+              name='name', 
+              placeholder='Введіть ваше ім\'я',
+              required
+            )
+          
+          .form-group
+            label(for='email') Email:
+            input#email(
+              type='email', 
+              name='email', 
+              placeholder='Введіть ваш email',
+              required
+            )
+          
+          .form-group
+            label(for='password') Пароль:
+            input#password(
+              type='password', 
+              name='password', 
+              placeholder='Введіть пароль (мінімум 6 символів)',
+              required,
+              minlength='6'
+            )
+          
+          .form-group
+            label(for='confirmPassword') Підтвердіть пароль:
+            input#confirmPassword(
+              type='password', 
+              name='confirmPassword', 
+              placeholder='Підтвердіть ваш пароль',
+              required
+            )
+          
+          .form-actions
+            button.btn.btn-primary(type='submit') Зареєструватися
+            a.btn.btn-secondary(href='/auth/login') Вже є аккаунт?
+        
+        .auth-footer
+          .auth-links
+            a(href='/') ← Повернутися на головну
+            a(href='/auth/login') Увійти в існуючий аккаунт
